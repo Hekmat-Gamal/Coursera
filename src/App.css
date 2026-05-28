@@ -1,0 +1,188 @@
+/* =============================================
+   Little Lemon – Global Styles
+   Brand palette: Green #495E57, Yellow #F4CE14,
+   Salmon #EE9972, Peach #FBDABB, Light #EDEFEE, Dark #333333
+   ============================================= */
+
+:root {
+  --clr-green:   #495E57;
+  --clr-yellow:  #F4CE14;
+  --clr-salmon:  #EE9972;
+  --clr-peach:   #FBDABB;
+  --clr-light:   #EDEFEE;
+  --clr-dark:    #333333;
+  --clr-white:   #FFFFFF;
+  --clr-error:   #CC3333;
+  --clr-success: #2E7D32;
+
+  --ff-display: 'Markazi Text', serif;
+  --ff-body:    'Karla', sans-serif;
+
+  --fs-display:  64px;
+  --fs-subtitle: 40px;
+  --fs-lead:     18px;
+  --fs-body:     16px;
+  --fs-sm:       14px;
+  --fs-xs:       12px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.16);
+
+  --transition: 0.25s ease;
+  --max-width: 1200px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--clr-dark);
+  background-color: var(--clr-white);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--ff-body);
+}
+
+ul {
+  list-style: none;
+}
+
+/* Skip to main content for accessibility */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  background: var(--clr-yellow);
+  color: var(--clr-dark);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  z-index: 9999;
+  transition: top var(--transition);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Utility classes */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  border: 2px solid transparent;
+  transition: all var(--transition);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--clr-yellow);
+  color: var(--clr-dark);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: #e0bb00;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--clr-white);
+  border-color: var(--clr-white);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background: var(--clr-white);
+  color: var(--clr-green);
+}
+
+:focus-visible {
+  outline: 3px solid var(--clr-yellow);
+  outline-offset: 3px;
+}
+
+/* App layout */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#main-content {
+  flex: 1;
+}
+
+/* Responsive helpers */
+@media (max-width: 768px) {
+  :root {
+    --fs-display: 44px;
+    --fs-subtitle: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --fs-display: 36px;
+    --fs-subtitle: 24px;
+  }
+}

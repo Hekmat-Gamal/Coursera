@@ -1,0 +1,342 @@
+/* ── Hero ── */
+.hero {
+  background: var(--clr-green);
+  color: var(--clr-white);
+  padding: 5rem 0 4rem;
+  overflow: hidden;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero__title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-display);
+  color: var(--clr-yellow);
+  line-height: 1;
+  margin-bottom: 0.1rem;
+}
+
+.hero__location {
+  font-family: var(--ff-display);
+  font-size: var(--fs-subtitle);
+  color: var(--clr-white);
+  font-weight: 400;
+  margin-bottom: 1.25rem;
+}
+
+.hero__desc {
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+  color: rgba(255,255,255,0.9);
+  max-width: 440px;
+  margin-bottom: 2rem;
+}
+
+.hero__cta {
+  font-size: 1rem;
+}
+
+.hero__image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero__image-frame {
+  width: 340px;
+  height: 340px;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  background: rgba(244, 206, 20, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: morph 8s ease-in-out infinite;
+}
+
+.hero__emoji {
+  font-size: 8rem;
+}
+
+@keyframes morph {
+  0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+  25%       { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+  50%       { border-radius: 50% 50% 70% 30% / 50% 70% 30% 50%; }
+  75%       { border-radius: 30% 70% 50% 50% / 30% 50% 70% 50%; }
+}
+
+/* ── Sections ── */
+.section {
+  padding: 5rem 0;
+}
+
+.section:nth-child(even) {
+  background: var(--clr-light);
+}
+
+.section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.section__title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-subtitle);
+  color: var(--clr-dark);
+}
+
+.section__title--center {
+  text-align: center;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+/* Specials button */
+.specials__menu-btn {
+  background: var(--clr-green);
+  color: var(--clr-white);
+  border-color: var(--clr-green);
+  padding: 0.65rem 1.25rem;
+  font-size: var(--fs-sm);
+}
+
+.specials__menu-btn:hover {
+  background: #3a4e48;
+  border-color: #3a4e48;
+  color: var(--clr-white);
+}
+
+/* ── Specials Grid ── */
+.specials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.special-card {
+  background: var(--clr-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.special-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.special-card__image {
+  background: var(--clr-peach);
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.special-card__emoji {
+  font-size: 5rem;
+}
+
+.special-card__body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.special-card__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.special-card__title {
+  font-family: var(--ff-display);
+  font-size: 1.3rem;
+  color: var(--clr-dark);
+}
+
+.special-card__price {
+  font-weight: 700;
+  color: var(--clr-salmon);
+  white-space: nowrap;
+  font-size: 1.05rem;
+}
+
+.special-card__desc {
+  font-size: var(--fs-sm);
+  color: #555;
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 1rem;
+}
+
+.special-card__order {
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--clr-green);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: gap var(--transition);
+}
+
+.special-card__order:hover {
+  gap: 0.6rem;
+}
+
+/* ── Testimonials ── */
+.testimonials {
+  background: var(--clr-green);
+}
+
+.testimonials .section__title {
+  color: var(--clr-white);
+}
+
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.review-card {
+  background: var(--clr-white);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.review-card__rating {
+  color: var(--clr-yellow);
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+}
+
+.review-card__author {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.review-card__avatar {
+  font-size: 1.75rem;
+}
+
+.review-card__name {
+  font-weight: 700;
+  color: var(--clr-dark);
+}
+
+.review-card__text {
+  font-style: italic;
+  font-size: var(--fs-sm);
+  color: #555;
+  border-left: 3px solid var(--clr-yellow);
+  padding-left: 0.75rem;
+}
+
+/* ── About ── */
+.about__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.about__content p {
+  color: #555;
+  line-height: 1.7;
+}
+
+.about__images {
+  position: relative;
+  height: 380px;
+}
+
+.about__img {
+  position: absolute;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about__img--main {
+  width: 65%;
+  height: 75%;
+  top: 0;
+  right: 0;
+  background: var(--clr-peach);
+  box-shadow: var(--shadow-md);
+}
+
+.about__img--secondary {
+  width: 55%;
+  height: 60%;
+  bottom: 0;
+  left: 0;
+  background: var(--clr-salmon);
+  box-shadow: var(--shadow-md);
+}
+
+.about__emoji {
+  font-size: 5rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .specials__grid,
+  .testimonials__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .specials__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero__inner,
+  .about__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__image { display: none; }
+
+  .about__images {
+    height: 250px;
+  }
+
+  .specials__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonials__grid {
+    grid-template-columns: 1fr;
+  }
+}
